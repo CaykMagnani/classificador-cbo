@@ -21,7 +21,7 @@ título livre ──► normalização + regras ──► busca híbrida (BM25 +
 - [x] **Etapa 3** — busca léxica (pedaços de palavras), semântica (embeddings) e híbrida
 - [x] **Etapa 4** — setor e descrição na busca, confiança e status (recalibrar com cargos reais)
 - [x] **Etapa 5** — API FastAPI
-- [ ] **Etapa 6** — revisão humana e feedback
+- [x] **Etapa 6** — revisão humana e feedback
 
 ## Rodando
 
@@ -68,3 +68,15 @@ curl -X POST http://127.0.0.1:8000/v1/classificar \
 
 Só `id` e `titulo` são obrigatórios, com até 1000 cargos por chamada. A documentação interativa fica em `/docs`.
 A API ainda não tem autenticação: não a exponha na internet.
+
+### Revisão humana
+
+| Endpoint | Para quê |
+|---|---|
+| `GET /v1/revisao` | Lista os cargos pendentes (`revisar` e `sem_match`) |
+| `POST /v1/revisao/{id}` | Decide: `{"cbo": "622110"}`, ou `{"cbo": null}` se não é um cargo |
+| `POST /v1/feedback` | Fixa um título: `{"titulo": "retireiro", "cbo": "623115"}` |
+
+Um título decidido passa a ser automático (`metodo: "aprendido"`) para todos que usam a mesma API.
+Se as decisões divergirem, ele volta para revisão; o `feedback` substitui as decisões anteriores.
+A fila guarda títulos, setores e descrições dos clientes em `data/processed/revisao.db`, fora do git.

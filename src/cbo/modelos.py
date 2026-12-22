@@ -51,9 +51,31 @@ class CargoClassificado(BaseModel):
     descricao_cbo: str | None = None
     confianca: float = Field(ge=0, le=1)
     status: Status
-    metodo: str = Field(description='Como chegou ao resultado, "exato", "semantico" ou "nenhum".')
+    metodo: str = Field(description='Como chegou ao resultado, "aprendido", "exato", "semantico" ou "nenhum".')
     candidatos: list[Candidato] = []
+    revisao_id: int | None = Field(default=None, description="Item na fila de revisão, se houver.")
 
 
 class RespostaClassificacao(BaseModel):
     resultados: list[CargoClassificado]
+
+
+class ItemRevisao(BaseModel):
+    """Um cargo esperando a decisão de uma pessoa."""
+
+    id: int
+    titulo: str
+    setor: str | None
+    descricao: str | None
+    cbo_sugerido: str | None
+    confianca: float
+    candidatos: list[Candidato]
+
+
+class Decisao(BaseModel):
+    cbo: str | None = Field(pattern=r"^\d{6}$", description="CBO correto, ou null se o texto não é um cargo.")
+
+
+class Feedback(BaseModel):
+    titulo: str = Field(min_length=1, max_length=300)
+    cbo: str = Field(pattern=r"^\d{6}$")

@@ -66,3 +66,8 @@ def normalizar(texto: str) -> TituloNormalizado:
 def chave(texto: str) -> str:
     """Forma usada para comparar: "auxiliar de escritorio" == "auxiliar escritorio"."""
     return " ".join(p for p in limpar(texto).split() if p not in LIGACOES)
+
+
+def chave_titulo(texto: str) -> str:
+    """Identifica um título: "Aux. Adm. II" e "auxiliar administrativo" têm a mesma chave."""
+    return chave(normalizar(texto).titulo)
