@@ -4,6 +4,7 @@ Uso: python scripts/treinar_confianca.py
 """
 
 import json
+from pathlib import Path
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
@@ -11,11 +12,12 @@ from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from avaliar_busca import DATA, carregar_busca
 from cbo.base import BaseCBO, ler_csv
+from cbo.carregamento import carregar_busca
 from cbo.classificador import ARQUIVO_CONFIANCA, Classificador
 from cbo.modelos import CargoEntrada
 
+DATA = Path(__file__).resolve().parent.parent / "data"
 LIMIAR_AUTO = 0.90
 LIMIAR_REVISAR = 0.30
 
@@ -26,15 +28,15 @@ def criar_modelo():
 
 def main():
     base = BaseCBO.carregar(DATA / "raw")
-    classificador = Classificador(base, carregar_busca(base))
+    classificador = Classificador(base, carregar_busca(base, DATA))
     cargos = ler_csv(DATA / "exemplos" / "cargos_ficticios.csv")
     # Textos que não são cargo: qualquer CBO sugerido para eles está errado.
     invalidos = [{"id": "-", "titulo": r["titulo"], "setor": "", "descricao": "", "cbo": ""}
                  for r in ler_csv(DATA / "exemplos" / "titulos_sem_cbo.csv")]
     validos = np.array([True] * len(cargos) + [False] * len(invalidos))
     cargos += invalidos
-    analises = [classificador.analisar(CargoEntrada(**{k: c[k] for k in ("id", "titulo", "setor", "descricao")}))
-                for c in cargos]
+    analises = classificador.analisar_lote([CargoEntrada(**{k: c[k] for k in ("id", "titulo", "setor", "descricao")})
+                                           for c in cargos])
     X = np.array([a.sinais for a in analises])
     y = np.array([a.codigos[0] == c["cbo"] for a, c in zip(analises, cargos)])
     print(f"top-1: {y[validos].sum()} de {validos.sum()} cargos válidos")

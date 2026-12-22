@@ -35,8 +35,14 @@ class BuscaHibrida:
     def lexica(self, titulo: str) -> np.ndarray:
         return self._por_codigo((self._lexico @ self._tfidf.transform([limpar(titulo)]).T).toarray().ravel())
 
+    def vetorizar(self, textos: list[str]) -> np.ndarray:
+        return self._embedder([limpar(t) for t in textos])
+
     def semantica(self, titulo: str) -> np.ndarray:
-        return self._por_codigo(self.vetores @ self._embedder([limpar(titulo)])[0])
+        return self.semantica_vetor(self.vetorizar([titulo])[0])
+
+    def semantica_vetor(self, vetor: np.ndarray) -> np.ndarray:
+        return self._por_codigo(self.vetores @ vetor)
 
     def hibrida(self, titulo: str) -> np.ndarray:
         """Soma por posição no ranking, porque as duas notas têm escalas diferentes."""

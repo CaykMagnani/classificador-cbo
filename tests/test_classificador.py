@@ -52,5 +52,5 @@ def test_limiares(valor, status):
 
 
 def test_arquivo_publicado_combina_com_os_sinais(classificador):
-    sinais = classificador.analisar(CargoEntrada(id="1", titulo="soldador")).sinais
+    sinais = classificador.analisar_lote([CargoEntrada(id="1", titulo="soldador")])[0].sinais
     assert 0 <= Confianca.carregar().calcular(sinais) <= 1

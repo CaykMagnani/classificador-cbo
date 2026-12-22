@@ -3,33 +3,18 @@
 Uso: python scripts/avaliar_busca.py
 """
 
-import hashlib
 from pathlib import Path
 
-import numpy as np
-
 from cbo.base import BaseCBO, ler_csv
-from cbo.busca import BuscaHibrida
-from cbo.embeddings import Embedder
+from cbo.carregamento import carregar_busca
 from cbo.normalizacao import normalizar
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
 
-def carregar_busca(base: BaseCBO) -> BuscaHibrida:
-    """Reaproveita os vetores enquanto a tabela CBO não mudar."""
-    conteudo = repr([*base.ocupacoes.items(), *base.sinonimos]).encode()
-    cache = DATA / "processed" / f"vetores_{hashlib.sha256(conteudo).hexdigest()[:12]}.npy"
-    embedder = Embedder(DATA / "processed" / "modelo")
-    busca = BuscaHibrida(base, embedder, np.load(cache) if cache.exists() else None)
-    if not cache.exists():
-        np.save(cache, busca.vetores)
-    return busca
-
-
 def main():
     base = BaseCBO.carregar(DATA / "raw")
-    busca = carregar_busca(base)
+    busca = carregar_busca(base, DATA)
     cargos = ler_csv(DATA / "exemplos" / "cargos_ficticios.csv")
     print(f"{len(cargos)} cargos | top-1 | top-3 | top-10 | família top-1")
     for nome in ("lexica", "semantica", "hibrida", "exato + hibrida", "exato + semantica"):

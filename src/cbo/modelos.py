@@ -13,9 +13,9 @@ class CargoEntrada(BaseModel):
     """Um cargo como chega do cliente: sem CBO."""
 
     id: str = Field(description="Identificador do cargo no sistema de origem.")
-    titulo: str = Field(min_length=1, description='Título livre, ex.: "aux. adm. III".')
-    setor: str | None = Field(default=None, description="Setor ou departamento, se houver.")
-    descricao: str | None = Field(default=None, description="Descrição das atividades, se houver.")
+    titulo: str = Field(min_length=1, max_length=300, description='Título livre, ex.: "aux. adm. III".')
+    setor: str | None = Field(default=None, max_length=300, description="Setor ou departamento, se houver.")
+    descricao: str | None = Field(default=None, max_length=5000, description="Descrição das atividades, se houver.")
 
     @field_validator("titulo")
     @classmethod

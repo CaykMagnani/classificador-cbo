@@ -20,7 +20,7 @@ título livre ──► normalização + regras ──► busca híbrida (BM25 +
 - [x] **Etapa 2** — normalização (abreviações, níveis, acentos) e match exato
 - [x] **Etapa 3** — busca léxica (pedaços de palavras), semântica (embeddings) e híbrida
 - [x] **Etapa 4** — setor e descrição na busca, confiança e status (recalibrar com cargos reais)
-- [ ] **Etapa 5** — API FastAPI
+- [x] **Etapa 5** — API FastAPI
 - [ ] **Etapa 6** — revisão humana e feedback
 
 ## Rodando
@@ -51,3 +51,20 @@ Para recalcular a confiança depois de mudar a busca ou os exemplos:
 ```bash
 python scripts/treinar_confianca.py
 ```
+
+## Usando a API
+
+Com as tabelas CBO e o modelo nas pastas acima:
+
+```bash
+uvicorn cbo.api:app
+```
+
+```bash
+curl -X POST http://127.0.0.1:8000/v1/classificar \
+  -H "Content-Type: application/json" \
+  -d '{"itens": [{"id": "1", "titulo": "aux. adm. III", "setor": "Financeiro", "descricao": "Arquiva documentos"}]}'
+```
+
+Só `id` e `titulo` são obrigatórios, com até 1000 cargos por chamada. A documentação interativa fica em `/docs`.
+A API ainda não tem autenticação: não a exponha na internet.

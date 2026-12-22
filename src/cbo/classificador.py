@@ -54,11 +54,18 @@ class Classificador:
         self.busca = busca
         self.confianca = confianca
 
-    def analisar(self, cargo: CargoEntrada, k: int = 3) -> Analise:
-        titulo = normalizar(cargo.titulo).titulo
-        so_titulo = self.busca.semantica(titulo)
-        contexto = " ".join(p for p in (titulo, cargo.setor, cargo.descricao) if p)
-        notas = so_titulo if contexto == titulo else (so_titulo + self.busca.semantica(contexto)) / 2
+    def analisar_lote(self, cargos: list[CargoEntrada], k: int = 3) -> list[Analise]:
+        titulos = [normalizar(c.titulo).titulo for c in cargos]
+        contextos = [" ".join(p for p in (t, c.setor, c.descricao) if p)
+                     for t, c in zip(titulos, cargos)]
+        # Vetorizar tudo de uma vez, sem repetir textos, é bem mais rápido que um a um.
+        unicos = list(dict.fromkeys([*titulos, *contextos]))
+        vetores = dict(zip(unicos, self.busca.vetorizar(unicos))) if unicos else {}
+        return [self._analisar(t, vetores[t], vetores[c], k) for t, c in zip(titulos, contextos)]
+
+    def _analisar(self, titulo: str, vetor_titulo: np.ndarray, vetor_contexto: np.ndarray, k: int) -> Analise:
+        so_titulo = self.busca.semantica_vetor(vetor_titulo)
+        notas = (so_titulo + self.busca.semantica_vetor(vetor_contexto)) / 2
 
         ordem = np.argsort(-notas, kind="stable")[: max(k, 2)]
         codigos = [self.busca.codigos[i] for i in ordem]
@@ -70,16 +77,24 @@ class Classificador:
                   float(self.busca.lexica(titulo)[primeiro])]
         return Analise(codigos[:k], [float(notas[i]) for i in ordem[:k]], exato, sinais)
 
-    def classificar(self, cargo: CargoEntrada, top_k: int = 3) -> CargoClassificado:
+    def classificar_lote(self, cargos: list[CargoEntrada], top_k: int = 3) -> list[CargoClassificado]:
         if self.confianca is None:
             raise ValueError("classificar exige uma Confianca")
+        # Título só com pontuação não tem o que buscar.
+        validos = [c for c in cargos if normalizar(c.titulo).titulo]
+        analises = iter(self.analisar_lote(validos, top_k))
+        return [self._montar(c, next(analises) if normalizar(c.titulo).titulo else None) for c in cargos]
+
+    def classificar(self, cargo: CargoEntrada, top_k: int = 3) -> CargoClassificado:
+        return self.classificar_lote([cargo], top_k)[0]
+
+    def _montar(self, cargo: CargoEntrada, analise: Analise | None) -> CargoClassificado:
         normalizado = normalizar(cargo.titulo)
         comum = {"id": cargo.id, "titulo": cargo.titulo,
                  "titulo_normalizado": normalizado.titulo, "nivel": normalizado.nivel}
-        if not normalizado.titulo:
+        if analise is None:
             return CargoClassificado(**comum, confianca=0, status=Status.SEM_MATCH, metodo="nenhum")
 
-        analise = self.analisar(cargo, top_k)
         valor = self.confianca.calcular(analise.sinais)
         status = self.confianca.status(valor)
         # Sem confiança mínima não sugerimos código, só mostramos os candidatos.
