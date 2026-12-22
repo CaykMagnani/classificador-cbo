@@ -18,7 +18,7 @@ título livre ──► normalização + regras ──► busca híbrida (BM25 +
 - [x] **Etapa 0** — estrutura do projeto e contrato da API (`src/cbo/modelos.py`)
 - [x] **Etapa 1** — dados: tabela CBO + 100 cargos fictícios (cargos reais pendentes)
 - [x] **Etapa 2** — normalização (abreviações, níveis, acentos) e match exato
-- [ ] **Etapa 3** — busca híbrida: BM25 + embeddings
+- [x] **Etapa 3** — busca léxica (pedaços de palavras), semântica (embeddings) e híbrida
 - [ ] **Etapa 4** — avaliação e calibração da confiança
 - [ ] **Etapa 5** — API FastAPI
 - [ ] **Etapa 6** — revisão humana e feedback
@@ -35,4 +35,13 @@ Com as tabelas CBO em `data/raw/` (veja `data/README.md`), meça o match exato:
 
 ```bash
 python scripts/avaliar_exato.py
+```
+
+Para a busca, baixe o modelo pronto [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (cerca de 490 MB):
+
+```bash
+mkdir -p data/processed/modelo
+curl -fL -o data/processed/modelo/tokenizer.json https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/tokenizer.json
+curl -fL -o data/processed/modelo/model.onnx https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/onnx/model.onnx
+python scripts/avaliar_busca.py
 ```

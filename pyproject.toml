@@ -10,6 +10,10 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.6",
+    "numpy>=2",
+    "scikit-learn>=1.5",
+    "onnxruntime>=1.20",
+    "tokenizers>=0.22,<1",  # a 1.0 mudou a API
 ]
 
 [project.optional-dependencies]
