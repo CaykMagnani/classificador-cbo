@@ -2,6 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from cbo import api
+from cbo.autenticacao import calcular_hash
 from test_classificador import BASE, CONFIANCA, embedder_falso
 from cbo.busca import BuscaHibrida
 from cbo.classificador import Classificador
@@ -10,9 +11,12 @@ from cbo.classificador import Classificador
 @pytest.fixture
 def cliente(monkeypatch, tmp_path):
     monkeypatch.setenv("CBO_DB", str(tmp_path / "revisao.db"))
+    monkeypatch.setenv("CBO_CHAVES", f"app:cliente:{calcular_hash('chave-cliente')},"
+                                     f"rh:revisor:{calcular_hash('chave-revisor')}")
     falso = Classificador(BASE, BuscaHibrida(BASE, embedder_falso), CONFIANCA)
     monkeypatch.setattr(api, "carregar_classificador", lambda _: falso)
     with TestClient(api.app) as c:
+        c.headers["Authorization"] = "Bearer chave-revisor"
         yield c
 
 

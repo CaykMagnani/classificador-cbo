@@ -54,20 +54,28 @@ python scripts/treinar_confianca.py
 
 ## Usando a API
 
-Com as tabelas CBO e o modelo nas pastas acima:
+Com as tabelas CBO e o modelo nas pastas acima, crie uma chave. O papel `cliente` só classifica; `revisor` também usa a fila de revisão.
 
 ```bash
+python -m cbo.autenticacao minha-maquina revisor
+```
+
+O comando mostra a chave e o item para `CBO_CHAVES`. Separe vários itens com vírgula; para revogar uma chave, remova o item e reinicie.
+
+```bash
+export CBO_CHAVES="minha-maquina:revisor:<hash>"
 uvicorn cbo.api:app
 ```
 
 ```bash
 curl -X POST http://127.0.0.1:8000/v1/classificar \
+  -H "Authorization: Bearer <chave>" \
   -H "Content-Type: application/json" \
   -d '{"itens": [{"id": "1", "titulo": "aux. adm. III", "setor": "Financeiro", "descricao": "Arquiva documentos"}]}'
 ```
 
-Só `id` e `titulo` são obrigatórios, com até 1000 cargos por chamada. A documentação interativa fica em `/docs`.
-A API ainda não tem autenticação: não a exponha na internet.
+Só `id` e `titulo` são obrigatórios, com até 1000 cargos por chamada. A documentação interativa fica em `/docs` (botão *Authorize* para informar a chave).
+Fora da sua máquina, publique a API atrás de HTTPS: sem ele, a chave trafega em texto aberto.
 
 ### Revisão humana
 
