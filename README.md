@@ -16,8 +16,8 @@ título livre ──► normalização + regras ──► busca híbrida (BM25 +
 ## Roteiro
 
 - [x] **Etapa 0** — estrutura do projeto e contrato da API (`src/cbo/modelos.py`)
-- [ ] **Etapa 1** — dados: tabela CBO oficial + cargos rotulados, análise exploratória
-- [ ] **Etapa 2** — normalização (abreviações, níveis, acentos) e match exato
+- [x] **Etapa 1** — dados: tabela CBO + 100 cargos fictícios (cargos reais pendentes)
+- [x] **Etapa 2** — normalização (abreviações, níveis, acentos) e match exato
 - [ ] **Etapa 3** — busca híbrida: BM25 + embeddings
 - [ ] **Etapa 4** — avaliação e calibração da confiança
 - [ ] **Etapa 5** — API FastAPI
@@ -29,4 +29,10 @@ título livre ──► normalização + regras ──► busca híbrida (BM25 +
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest
+```
+
+Com as tabelas CBO em `data/raw/` (veja `data/README.md`), meça o match exato:
+
+```bash
+python scripts/avaliar_exato.py
 ```

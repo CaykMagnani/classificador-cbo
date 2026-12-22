@@ -1,0 +1,101 @@
+id;titulo;setor;descricao;cbo
+1;aux. adm. III;Administrativo;Arquiva documentos, atende telefone e digita planilhas;411005
+2;Assist. Adm. Jr;Administrativo;Prepara relatórios e controla documentos do setor;411010
+3;ASSISTENTE ADM II;Financeiro;Apoia rotinas administrativas e financeiras;411010
+4;aux escritorio;Administrativo;Organiza arquivos e protocolos;411005
+5;recep.;Recepção;Recebe visitantes e transfere ligações;422105
+6;recepcionista II;Recepção;Atende visitantes e agenda reuniões;422105
+7;almox.;Almoxarifado;Recebe, guarda e distribui materiais;414105
+8;aux. almox.;Almoxarifado;Separa peças e confere estoque;414105
+9;Enc. Almoxarifado;Almoxarifado;Coordena a equipe do almoxarifado;410205
+10;comprador pl;Suprimentos;Cota e negocia compra de peças e insumos;354205
+11;Aux. Contab.;Contabilidade;Classifica e lança documentos contábeis;413110
+12;contador sr;Contabilidade;Fecha balanço e apura resultados;252210
+13;anal. RH pleno;Recursos Humanos;Conduz recrutamento e treinamento;252405
+14;Aux. Dep. Pessoal;Departamento Pessoal;Lança ponto, férias e admissões;411030
+15;aux DP;Departamento Pessoal;Organiza documentos de admissão e rescisão;411030
+16;analista folha pgto;Departamento Pessoal;Calcula folha e encargos;413105
+17;faturista I;Faturamento;Emite notas fiscais;413115
+18;Ger. Adm.;Diretoria;Dirige as áreas administrativas;142105
+19;ger financeiro;Financeiro;Responde pelo fluxo de caixa e bancos;142115
+20;superv. adm.;Administrativo;Supervisiona rotinas e equipe administrativa;410105
+21;mot. caminhao;Transporte;Conduz caminhão com carga em rodovias;782510
+22;motorista carreteiro;Transporte;Dirige carreta com carga entre cidades;782510
+23;Mot. Canavieiro;Transporte agrícola;Transporta cana do campo até a usina em caminhão;782510
+24;motorista onibus rural;Transporte de pessoal;Leva trabalhadores às frentes de serviço por rodovia;782405
+25;Ajud. Motorista;Transporte;Acompanha entregas e ajuda na descarga;783225
+26;tratorista II;Mecanização agrícola;Opera trator no preparo do solo;641015
+27;trat. agrícola;Mecanização agrícola;Puxa implementos com trator;641015
+28;operador colhedora;Colheita mecanizada;Opera colhedora de cana;641005
+29;Op. Colhedora Cana;Colheita mecanizada;Conduz colheitadeira na lavoura de cana;641005
+30;oper colheitadera;Colheita mecanizada;Opera máquina de colher grãos;641005
+31;op. maq. agric.;Mecanização agrícola;Opera pulverizador, plantadeira e outras máquinas;641010
+32;Operador Máq. Agrícolas III;Mecanização agrícola;Conduz máquinas agrícolas diversas;641010
+33;cortador de cana;Colheita manual;Corta cana com facão;622110
+34;bituqueiro;Colheita;Recolhe canas deixadas pela carregadeira;622110
+35;rurícola;Lavoura;Capina, planta e colhe em várias culturas;621005
+36;trab rural;Lavoura;Executa tarefas gerais no campo;621005
+37;serv. gerais lavoura;Lavoura;Faz capina, cercas e tarefas gerais da fazenda;621005
+38;aux. irrigação;Irrigação;Monta tubos e aspersores convencionais;643015
+39;Op. Pivô Central;Irrigação;Liga e regula o pivô central;643010
+40;vaqueiro;Pecuária;Maneja gado de corte;623110
+41;retireiro;Pecuária leiteira;Faz a ordenha das vacas;623115
+42;Eng. Agrônomo Jr;Agrícola;Planeja plantio e adubação;222110
+43;agronomo;Agrícola;Recomenda manejo e insumos;222110
+44;tec. agrícola;Agrícola;Orienta aplicação de insumos e acompanha a lavoura;321105
+45;téc agropecuária;Agropecuária;Dá apoio técnico a lavoura e rebanho;321110
+46;mec. manut.;Manutenção industrial;Repara máquinas em geral da indústria;911305
+47;Mecânico Manutenção Industrial II;Manutenção industrial;Faz manutenção preventiva e corretiva de máquinas;911305
+48;mec. agricola;Oficina agrícola;Conserta tratores, implementos e colhedoras;913115
+49;Eletric. Manut. Industrial;Manutenção elétrica;Mantém painéis e motores elétricos;951105
+50;soldador III;Caldeiraria;Solda estruturas e tubulações;724315
+51;Op. Caldeira;Utilidades;Opera caldeira e controla pressão do vapor;862120
+52;caldereiro op.;Utilidades;Controla nível de água e pressão da caldeira;862120
+53;torn. mecânico;Usinagem;Usina peças em torno convencional;721215
+54;lubrif. industrial;Manutenção;Lubrifica máquinas da fábrica;919105
+55;lubrificador frota;Oficina;Troca óleo e engraxa caminhões;919110
+56;borracheiro I;Oficina;Conserta e troca pneus;992115
+57;tec seg trab;SESMT;Inspeciona áreas e orienta uso de EPI;351605
+58;Téc. Segurança do Trabalho Pl;SESMT;Investiga acidentes e faz treinamentos;351605
+59;Eng. Seg. Trabalho;SESMT;Responde pelos programas de segurança;214915
+60;tec enf trabalho;Ambulatório;Atende funcionários no ambulatório da empresa;322215
+61;aux. enfermagem;Saúde;Faz curativos e mede sinais vitais;322230
+62;enfermeira do trabalho;Ambulatório;Coordena saúde ocupacional;223530
+63;faxineira;Limpeza;Limpa salas e banheiros;514320
+64;aux. limp.;Limpeza;Varre e lava áreas internas;514320
+65;ASG;Limpeza;Auxiliar de serviços gerais, limpa escritórios;514320
+66;vigia noturno;Portaria;Ronda o pátio durante a noite;517420
+67;Vigilante Patr.;Segurança;Protege o patrimônio com vigilância armada;517330
+68;porteiro industrial;Portaria;Controla entrada de pessoas e veículos;517410
+69;cozinheira industrial;Refeitório;Prepara refeições para os funcionários;513215
+70;aux. coz.;Refeitório;Lava e corta alimentos;513505
+71;copeira;Copa;Serve café e água nas reuniões;513425
+72;vendedor loja;Comercial;Atende clientes na loja;521110
+73;Vend. Atacado;Comercial;Vende para revendedores;521105
+74;op. caixa;Loja;Registra compras e recebe pagamentos;421125
+75;repositor merc.;Supermercado;Abastece prateleiras;521125
+76;teleoperador ativo;Vendas;Liga para clientes e oferece produtos;422305
+77;pedreiro II;Obras;Levanta paredes e faz reboco;715210
+78;servente pedreiro;Obras;Carrega material e prepara massa;717020
+79;Pintor Pred.;Obras;Pinta paredes de prédios;716610
+80;carpinteiro obras;Obras;Monta estruturas de madeira na obra;715525
+81;encanador ind.;Manutenção;Monta e repara tubulações da fábrica;724115
+82;jardineira;Conservação;Cuida dos jardins da empresa;622010
+83;op. empilhadeira;Logística;Movimenta paletes com empilhadeira;782220
+84;Operador Emp. II;Expedição;Carrega caminhões com empilhadeira;782220
+85;op. retroescavadeira;Obras;Abre valas com retroescavadeira;715115
+86;op. pá carreg.;Pátio;Carrega bagaço com pá carregadeira;715135
+87;aux. produção;Produção;Abastece a linha de produção;784205
+88;embalador manual;Embalagem;Embala produtos à mão;784105
+89;conf. carga;Expedição;Confere carga e descarga de caminhões;414215
+90;aux exped;Expedição;Separa e despacha mercadorias;414135
+91;op. balança rodoviária;Balança;Pesa caminhões de cana;414115
+92;op. moenda;Extração;Opera moenda na fabricação de açúcar;841315
+93;operador destilaria;Destilaria;Controla a destilação do álcool;811425
+94;Anal. Desenv. Sist. Sr;TI;Projeta e desenvolve sistemas;212405
+95;dev web;TI;Programa sites e páginas da empresa;317105
+96;suporte TI;TI;Atende chamados e configura computadores;317210
+97;insp. qualidade;Qualidade;Inspeciona produtos e registra desvios;391205
+98;frentista posto;Posto interno;Abastece veículos;521135
+99;topog.;Agrícola;Faz levantamento topográfico das áreas;312320
+100;adv. trabalhista;Jurídico;Atua em processos trabalhistas;241035

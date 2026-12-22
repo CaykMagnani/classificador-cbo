@@ -1,16 +1,25 @@
 # Dados
 
-Nada aqui dentro é versionado (veja `.gitignore`): dados de clientes ficam só na sua máquina.
+`raw/` e `processed/` não são versionados (veja `.gitignore`): dados de clientes ficam só na sua máquina.
+
+## `exemplos/` — versionado
+`cargos_ficticios.csv`: 100 cargos **inventados** para desenvolvimento, com o CBO esperado.
+Não servem para medir o acerto no uso real.
 
 ## `raw/` — arquivos como chegam
 
 | Arquivo | Origem | Conteúdo esperado |
 |---|---|---|
-| `cbo_ocupacao.csv` | Tabela oficial CBO 2002 (MTE) | código (6 dígitos), título da ocupação |
-| `cbo_sinonimo.csv` | Tabela oficial CBO 2002 (MTE) | código (6 dígitos), sinônimo |
-| `cbo_familia.csv` | Tabela oficial CBO 2002 (MTE) | código (4 dígitos), título da família |
+| `cbo_ocupacao.csv` | CBO 2002 | `codigo;titulo` (6 dígitos) |
+| `cbo_sinonimo.csv` | CBO 2002 | `codigo;titulo` (6 dígitos) |
+| `cbo_familia.csv` | CBO 2002 | `codigo;titulo` (4 dígitos) |
+| `cbo_perfil.csv` | CBO 2002 | atividades por ocupação |
 | `cargos_rotulados.json` | Seu sistema, cargos **com** CBO | id, titulo, setor, descricao, cbo |
 | `cargos_sem_cbo.json` | Seu sistema, cargos **sem** CBO | id, titulo, setor, descricao |
+
+As tabelas CBO usam `;` e UTF-8. Versão atual: 2025, de cópias públicas
+([ocupações](https://github.com/cartaproale/cbo-csv), [demais](https://github.com/GravetoGeek/cbo)),
+porque o CSV do site do MTE estava mais antigo. Faltam as ocupações criadas em 2026.
 
 Anonimize antes de copiar: sem nome de empresa, de cliente ou de pessoa.
 
