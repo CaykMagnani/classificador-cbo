@@ -1,5 +1,7 @@
 # classificador-cbo
 
+[![CI](https://github.com/CaykMagnani/classificador-cbo/actions/workflows/ci.yml/badge.svg)](https://github.com/CaykMagnani/classificador-cbo/actions/workflows/ci.yml)
+
 Classifica títulos de cargo livres (`"aux. adm. III"`, `"operador colhedora"`) no código **CBO** (Classificação Brasileira de Ocupações), com nível de confiança e fila de revisão humana.
 
 **Problema:** no eSocial, todo cargo precisa de um CBO, mas os cadastros das empresas usam títulos abreviados e despadronizados. Classificar à mão é lento e cheio de erros.
@@ -76,6 +78,22 @@ curl -X POST http://127.0.0.1:8000/v1/classificar \
 
 Só `id` e `titulo` são obrigatórios, com até 1000 cargos por chamada. A documentação interativa fica em `/docs` (botão *Authorize* para informar a chave).
 Fora da sua máquina, publique a API atrás de HTTPS: sem ele, a chave trafega em texto aberto.
+
+### Com Docker
+
+As tabelas CBO e o modelo continuam em `data/`, fora da imagem. Crie uma chave:
+
+```bash
+docker compose run --rm api python -m cbo.autenticacao minha-maquina revisor
+```
+
+Coloque o item mostrado em um arquivo `.env` (`CBO_CHAVES=minha-maquina:revisor:<hash>`) e inicie:
+
+```bash
+docker compose up
+```
+
+No Linux, se o seu usuário não for o 1000 (`id -u`), defina também `CBO_UID` e `CBO_GID` no `.env`.
 
 ### Revisão humana
 

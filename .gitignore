@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .venv/
 *.egg-info/
+build/
 .pytest_cache/
 
 # Dados: nunca versionar dados de clientes
@@ -13,3 +14,6 @@ data/processed/*
 
 # Notebooks
 .ipynb_checkpoints/
+
+# Configuração local com as chaves
+.env

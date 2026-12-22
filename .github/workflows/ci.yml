@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: pytest
+
+  imagem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t classificador-cbo .
+      - name: Cria uma chave dentro da imagem
+        run: docker run --rm classificador-cbo python -m cbo.autenticacao ci cliente > /dev/null
+      - name: Recusa iniciar sem chaves
+        run: |
+          if saida=$(docker run --rm classificador-cbo 2>&1); then exit 1; fi
+          grep -q "Defina CBO_CHAVES" <<< "$saida"

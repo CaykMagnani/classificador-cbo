@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    image: classificador-cbo
+    # Precisa poder gravar em ./data/processed; ajuste no .env se seu usuário não for 1000.
+    user: "${CBO_UID:-1000}:${CBO_GID:-1000}"
+    ports:
+      # Só esta máquina acessa. Para publicar, use um proxy com HTTPS na frente.
+      - "127.0.0.1:8000:8000"
+    environment:
+      CBO_CHAVES: "${CBO_CHAVES:-}"
+    volumes:
+      - ./data:/data
