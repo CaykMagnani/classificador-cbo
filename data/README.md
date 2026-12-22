@@ -1,28 +1,17 @@
 # Dados
 
-`raw/` e `processed/` não são versionados (veja `.gitignore`): dados de clientes ficam só na sua máquina.
+Para preencher `raw/` e o modelo em `processed/`, rode `python scripts/baixar_dados.py`.
+As duas pastas ficam fora do git, porque também podem receber dados de clientes.
 
-## `exemplos/` — versionado
-`cargos_ficticios.csv`: 100 cargos **inventados** para desenvolvimento, com o CBO esperado.
-`titulos_sem_cbo.csv`: textos que não são cargo, para a confiança aprender a recusar.
-Não servem para medir o acerto no uso real.
+| Pasta | Conteúdo |
+|---|---|
+| `exemplos/cargos_ficticios.csv` | 100 cargos **inventados**, com o CBO esperado |
+| `exemplos/titulos_sem_cbo.csv` | 30 textos que não são cargos, para a confiança aprender a recusar |
+| `raw/cbo_ocupacao.csv` | 2.719 ocupações da CBO 2002 (`codigo;titulo`) |
+| `raw/cbo_sinonimo.csv` | 7.804 sinônimos (`codigo;titulo`) |
+| `processed/` | modelo, vetores da tabela CBO e fila de revisão |
 
-## `raw/` — arquivos como chegam
+As tabelas são de 2025 e vêm de cópias públicas ([ocupações](https://github.com/cartaproale/cbo-csv),
+[sinônimos](https://github.com/GravetoGeek/cbo)), porque o CSV do site do MTE estava mais antigo.
 
-| Arquivo | Origem | Conteúdo esperado |
-|---|---|---|
-| `cbo_ocupacao.csv` | CBO 2002 | `codigo;titulo` (6 dígitos) |
-| `cbo_sinonimo.csv` | CBO 2002 | `codigo;titulo` (6 dígitos) |
-| `cbo_familia.csv` | CBO 2002 | `codigo;titulo` (4 dígitos) |
-| `cbo_perfil.csv` | CBO 2002 | atividades por ocupação |
-| `cargos_rotulados.json` | Seu sistema, cargos **com** CBO | id, titulo, setor, descricao, cbo |
-| `cargos_sem_cbo.json` | Seu sistema, cargos **sem** CBO | id, titulo, setor, descricao |
-
-As tabelas CBO usam `;` e UTF-8. Versão atual: 2025, de cópias públicas
-([ocupações](https://github.com/cartaproale/cbo-csv), [demais](https://github.com/GravetoGeek/cbo)),
-porque o CSV do site do MTE estava mais antigo. Faltam as ocupações criadas em 2026.
-
-Anonimize antes de copiar: sem nome de empresa, de cliente ou de pessoa.
-
-## `processed/` — gerado pelos scripts
-Bases limpas e índices criados a partir de `raw/`.
+Ao usar cargos reais, retire antes nomes de empresas e pessoas, CPF, CNPJ e matrícula.
