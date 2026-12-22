@@ -11,6 +11,8 @@ from cbo.normalizacao import TituloNormalizado, chave, normalizar
         ("Téc. Segurança do Trabalho Pl", "tecnico seguranca do trabalho", "PLENO"),
         ("  Soldador   2 ", "soldador", "II"),
         ("operador colhedora", "operador colhedora", None),
+        ("trab rural", "trabalhador rural", None),
+        ("tec seg trab", "tecnico seguranca trabalho", None),
         ("V", "v", None),  # sozinho não é nível
         ("...", "", None),
     ],

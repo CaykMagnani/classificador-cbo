@@ -19,7 +19,7 @@ título livre ──► normalização + regras ──► busca híbrida (BM25 +
 - [x] **Etapa 1** — dados: tabela CBO + 100 cargos fictícios (cargos reais pendentes)
 - [x] **Etapa 2** — normalização (abreviações, níveis, acentos) e match exato
 - [x] **Etapa 3** — busca léxica (pedaços de palavras), semântica (embeddings) e híbrida
-- [ ] **Etapa 4** — avaliação e calibração da confiança
+- [x] **Etapa 4** — setor e descrição na busca, confiança e status (recalibrar com cargos reais)
 - [ ] **Etapa 5** — API FastAPI
 - [ ] **Etapa 6** — revisão humana e feedback
 
@@ -44,4 +44,10 @@ mkdir -p data/processed/modelo
 curl -fL -o data/processed/modelo/tokenizer.json https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/tokenizer.json
 curl -fL -o data/processed/modelo/model.onnx https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/onnx/model.onnx
 python scripts/avaliar_busca.py
+```
+
+Para recalcular a confiança depois de mudar a busca ou os exemplos:
+
+```bash
+python scripts/treinar_confianca.py
 ```

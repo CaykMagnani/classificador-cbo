@@ -57,6 +57,9 @@ def normalizar(texto: str) -> TituloNormalizado:
     nivel = None
     if len(palavras) > 1 and palavras[-1] in NIVEIS:
         nivel = NIVEIS[palavras.pop()]
+    # "trab rural" é trabalhador; em "seg trab" continua sendo trabalho.
+    if palavras and palavras[0] == "trab":
+        palavras[0] = "trabalhador"
     return TituloNormalizado(" ".join(ABREVIACOES.get(p, p) for p in palavras), nivel)
 
 

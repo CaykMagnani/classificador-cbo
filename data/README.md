@@ -4,6 +4,7 @@
 
 ## `exemplos/` — versionado
 `cargos_ficticios.csv`: 100 cargos **inventados** para desenvolvimento, com o CBO esperado.
+`titulos_sem_cbo.csv`: textos que não são cargo, para a confiança aprender a recusar.
 Não servem para medir o acerto no uso real.
 
 ## `raw/` — arquivos como chegam

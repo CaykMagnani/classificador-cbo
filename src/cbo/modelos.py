@@ -51,7 +51,7 @@ class CargoClassificado(BaseModel):
     descricao_cbo: str | None = None
     confianca: float = Field(ge=0, le=1)
     status: Status
-    metodo: str = Field(description='Como chegou ao resultado, ex.: "sinonimo_exato", "hibrido".')
+    metodo: str = Field(description='Como chegou ao resultado, "exato", "semantico" ou "nenhum".')
     candidatos: list[Candidato] = []
 
 

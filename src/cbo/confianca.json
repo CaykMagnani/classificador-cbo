@@ -1,0 +1,16 @@
+{
+  "sinais": [
+    "similaridade_titulo",
+    "margem_x10",
+    "similaridade_escrita"
+  ],
+  "pesos": [
+    19.446,
+    9.432,
+    3.4017
+  ],
+  "intercepto": -20.923,
+  "limiar_auto": 0.9,
+  "limiar_revisar": 0.3,
+  "origem": "100 cargos fictícios e 30 textos sem cargo"
+}
